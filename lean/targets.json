@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-125843-06B8-CiglerEvenStripNarayanaExpansions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every such $m,n$, the following two polynomial identities hold.\n\n$$C_{n+1}^{(2m)}(t)=\\sum_{j=0}^{\\lfloor n/2\\rfloor} C_j^{(m-1)}\\binom{n}{2j}t^j(1+t)^{n-2j},$$\n\n$$c_{n+1}^{(2m)}(t)=\\sum_{j=0}^{\\lfloor n/2\\rfloor}(-1)^j C_j^{(m-1)}\\binom{\\lfloor n/2\\rfloor}{j}t^j(1+t)^{n-2j}.$$",
+          "title": "Cigler’s Conjecture 3 on Narayana Polynomial Expansions in Even Strips",
+          "value": "The expansions express two bounded path polynomials through ordinary bounded Dyck counts. They show how the even height restriction enters the Narayana and signed identities, with different binomial factors for their two weightings."
+        },
+        "zh": {
+          "statement": "证明对上述任意 $m,n$，下列两个多项式恒等式均成立。\n\n$$C_{n+1}^{(2m)}(t)=\\sum_{j=0}^{\\lfloor n/2\\rfloor} C_j^{(m-1)}\\binom{n}{2j}t^j(1+t)^{n-2j},$$\n\n$$c_{n+1}^{(2m)}(t)=\\sum_{j=0}^{\\lfloor n/2\\rfloor}(-1)^j C_j^{(m-1)}\\binom{\\lfloor n/2\\rfloor}{j}t^j(1+t)^{n-2j}.$$",
+          "title": "Cigler 猜想 3：偶数高度带状区域中的 Narayana 多项式展开",
+          "value": "两个展开式用普通有界 Dyck 路径计数表示两类加权路径多项式，揭示偶数高度限制如何进入 Narayana 恒等式和带符号恒等式，以及不同权重所导致的两种二项系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Johann Cigler"
+        ],
+        "locator": "§4, Conjecture 3, p. 21, both displayed identities (Conjecture 2, p. 18 in v1). Path weights are defined in §1, p. 2 and §2, pp. 6–7, and the coefficient triangles in §4, equation (75), p. 16.",
+        "path": "README.md",
+        "prior_credit": "Johann Cigler posed the two identities as Conjecture 2 in arXiv:2608.03363v1 (4 August 2026), renumbered Conjecture 3 in v2 (2 September 2026). TrureTuring’s pinned theorem CiglerStripExpansion.result establishes both identities in the full stated range over ℤ[t], by pairing path steps, decomposing into a Dyck skeleton and colored gaps, and applying sign-reversing cancellation.",
+        "revision": "73b38b180d1771a8f8435318cb63af25a9204b0a",
+        "sha256": "e2ee2f41a262afe35ff9daf573a00c2b55706eb8805b6a36d1c9954d34f686a9"
+      },
+      "state": "preparing",
+      "target_digest": "e87f3675fc4942cf0da05925cfa4f095116af730e036a2b93fa5f19315816187"
+    }
+  }
 }
