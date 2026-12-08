@@ -24,6 +24,30 @@
           "value": "两个展开式用普通有界 Dyck 路径计数表示两类加权路径多项式，揭示偶数高度限制如何进入 Narayana 恒等式和带符号恒等式，以及不同权重所导致的两种二项系数。"
         }
       },
+      "review": {
+        "boundary_cases": "For n = 0 there is exactly UD and the only term j = 0 equals 1. For m = 1 the skeleton strip has height zero so both formulas reduce to (1 + t)^n.",
+        "correspondence": {
+          "conclusion": "Both expansions hold in ℤ[t] for all permitted parameters. The first has binom(n, 2j) and the second has (-1)^j binom(floor(n/2), j).",
+          "correspondence": "List.ofFn gives one word per function and every word of the prescribed length. With t mapped to Polynomial.X, the filtered sums and counts agree with the source. The two finite sums have the inclusive endpoint floor(n/2).",
+          "definitions": "A word of length 2r encodes an up-down path. Prefix sums test the strip and endpoint. Each down-step uses the periodic weight at its arrival prefix. Finite enumeration gives weighted sums and ordinary counts.",
+          "hypotheses": "The even strip has height 2m with m ≥ 1. Semilength is n + 1 with n ≥ 0. Skeleton counts use height m − 1.",
+          "reviewer": "site-review-2nwxlN2ZwI-mrMG-3UM-M9ha3XI7LIvFvLfmS_UMnzI",
+          "scope": "Conjecture 3 is the pair of polynomial expansions. Conjecture 1 concerns signed cycle walks, Conjecture 2 concerns generating-function products and the preceding paragraph also suggests coefficient symmetry and unimodality.",
+          "source_statement": "Johann Cigler, arXiv:2608.03363v2, §4 p. 21, Conjecture 3, both displayed identities. The same displays appear in v1 §4 p. 18 as Conjecture 2."
+        },
+        "dependencies": "Cigler §1 p. 2, §2 pp. 6–7 equations (30)–(31) and (35)–(36), and §4 equation (75) and Conjecture 3. Mathlib supplies integer polynomials and finite enumeration.",
+        "domains": "Natural m and n subject to 1 ≤ m encode the stated integer range. Coefficients lie in ℤ and t is a formal indeterminate. Both strip boundaries are inclusive.",
+        "evidence": {
+          "audit_sha256": "99996f8344fc8e1bfb1c7398468c21bac9be83497db5a923a652e4196db46742",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9a4701fd8b1f9cebc27a21cffb8563f6f135895add60678adfe8c35072374377"
+        },
+        "nonvacuity": "At m = 2 and n = 2 the two polynomials are 1 + 3t + t² and 1 + t + t², respectively, and the j = 1 signed and unsigned contributions differ.",
+        "preparer": "site-publication-73b38b180d1771a8f8435318cb63af25a9204b0a",
+        "reviewer": "site-review-2nwxlN2ZwI-mrMG-3UM-M9ha3XI7LIvFvLfmS_UMnzI",
+        "source_sha256": "e2ee2f41a262afe35ff9daf573a00c2b55706eb8805b6a36d1c9954d34f686a9",
+        "target_digest": "e87f3675fc4942cf0da05925cfa4f095116af730e036a2b93fa5f19315816187"
+      },
       "source": {
         "authors": [
           "Johann Cigler"
@@ -34,7 +58,7 @@
         "revision": "73b38b180d1771a8f8435318cb63af25a9204b0a",
         "sha256": "e2ee2f41a262afe35ff9daf573a00c2b55706eb8805b6a36d1c9954d34f686a9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e87f3675fc4942cf0da05925cfa4f095116af730e036a2b93fa5f19315816187"
     }
   }
