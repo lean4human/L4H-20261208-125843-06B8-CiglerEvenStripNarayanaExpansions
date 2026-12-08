@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both m = 1 and n = 0 are allowed.",
+      "clause": "integer-parameters",
+      "conclusion": "The same m and n govern both sides of both identities.",
+      "definitions": "Lean uses Nat subtraction and division. The bounds ensure that m - 1 and n - 2*j are the intended integer differences.",
+      "dependencies": "§4, the even-strip conjecture and the degree-n rows of (75).",
+      "hypotheses": "Only m ≥ 1 and n ≥ 0 are imposed on the two identities.",
+      "nonvacuity": "At (m,n) = (1,0) the unique path is UD and both identities are 1 = 1.",
+      "quantifiers": "All integer m ≥ 1 and n ≥ 0 correspond bijectively to the Lean natural-number parameters with 1 ≤ m.",
+      "scope_and_credit": "The statement is Johann Cigler’s §4 Conjecture 3 in v2 and Conjecture 2 in v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty path is allowed. A strip of height zero contains only the empty path.",
+      "clause": "bounded-dyck-paths",
+      "conclusion": "With length 2r imposed by the enumeration, the predicate selects exactly the paper’s strip Dyck paths.",
+      "definitions": "A Boolean word gives the sequence of steps and uniquely fixes x at each prefix length. The prefix sum of the signed vertical steps is the height.",
+      "dependencies": "§1 p. 2 and the two finite word enumerations in the target.",
+      "hypotheses": "The strip has both boundaries inclusive. The endpoint condition tests height zero.",
+      "nonvacuity": "UD and UUDD are accepted at height two. UUDD is excluded at height one.",
+      "quantifiers": "Each prefix from length zero through the entire word is checked.",
+      "scope_and_credit": "This is Cigler’s bounded-path model with step encodings true = up and false = down.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The step index is in range. The empty product is one.",
+      "clause": "arrival-weights",
+      "conclusion": "The Lean product has exactly the up-step factors 1 and the down-step factors τ at their arrival heights.",
+      "definitions": "The signed prefix height is nonnegative on every admissible path, so Int.toNat preserves each arrival height used by the weight.",
+      "dependencies": "§1 p. 2 defines the path product and the down-step weight rule.",
+      "hypotheses": "Weights are evaluated on paths accepted by the strip test.",
+      "nonvacuity": "UUDD arrives at heights 1 and 0 on its two down-steps and contributes X with either sequence.",
+      "quantifiers": "The product uses every index i in List.range p.length, with i + 1 the arrival prefix for that step.",
+      "scope_and_credit": "The paper’s indexing starts at τ₀ = 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton empty word contributes one at semilength zero. With h = 0 the count is zero at positive semilength.",
+      "clause": "sums-and-counts",
+      "conclusion": "The left sides are weighted path sums and C_j^(m-1) on the right is an ordinary path count.",
+      "definitions": "List.ofFn converts the function to its unique word. stripSum assigns zero to inadmissible words and stripCount takes the cardinality of the admissible filter.",
+      "dependencies": "The path-set weight is defined in §1 p. 2. The constant-one weighting is identified with path counts on p. 6.",
+      "hypotheses": "The same bounded-path predicate is used in the weighted and unweighted sums.",
+      "nonvacuity": "At height one there is exactly one path of each semilength, the alternating word.",
+      "quantifiers": "Every word of length 2n is indexed once by a function from Fin (2*n) to Bool.",
+      "scope_and_credit": "Cigler uses the same bounded Dyck sets for the weighted and ordinary enumerations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At height two only arrivals 0 and 1 can occur on a legal down-step, so the two sums agree.",
+      "clause": "narayana-and-signed-weights",
+      "conclusion": "The two sums are the ordinary Narayana and q = -1 polynomials with the paper’s orientation and signs.",
+      "definitions": "Parity gives 1 and X for tauPlus. Residues 0, 1, 2 and 3 modulo four give 1, X, -1 and -X for tauMinus. X is the indeterminate t in ℤ[X].",
+      "dependencies": "§2 equations (30)–(31), (35)–(36), and §4 equation (75).",
+      "hypotheses": "Each polynomial uses its own weight sequence with the common path set.",
+      "nonvacuity": "The path UUUDDD in height four reaches arrival height two on a down-step, exposing the signed factor -1.",
+      "quantifiers": "Both periodic sequences are defined for every natural arrival height k.",
+      "scope_and_credit": "The two weightings are exactly the sequences specified by Cigler.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n is even the terminal term has exponent n - 2*j = 0. For m = 1 all terms with j > 0 vanish.",
+      "clause": "ordinary-expansion",
+      "conclusion": "The ordinary path sum equals the stated series with basis X^j * (1 + X)^(n - 2*j).",
+      "definitions": "The coefficient is the natural product of the skeleton count and n.choose (2*j), embedded as an integer constant polynomial.",
+      "dependencies": "The first display of Conjecture 3 and the weight definitions in §§1–2.",
+      "hypotheses": "The left side has height 2m and semilength n+1. The skeleton has height m-1 and semilength j.",
+      "nonvacuity": "With m = 2 and n = 2 the j = 1 term contributes X, giving 1 + 3X + X².",
+      "quantifiers": "All terms for j from 0 through floor(n/2) occur, using Finset.range (n / 2 + 1).",
+      "scope_and_credit": "Cigler posed the identity. TrureTuring PR #12587 supplies the later general proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n is odd the terminal term retains a factor 1 + X. At n = 0 the sign and coefficient are both one.",
+      "clause": "signed-expansion",
+      "conclusion": "The second conjunct preserves the factor (-1)^j, the binomial floor(n/2) choose j, and the common polynomial basis.",
+      "definitions": "The constant polynomial is the product of (-1)^j in ℤ and the embedded natural product stripCount (m - 1) j * (n / 2).choose j.",
+      "dependencies": "The second display of Conjecture 3 and equations (35)–(36).",
+      "hypotheses": "The strip and semilength match the first identity and the left side uses tauMinus.",
+      "nonvacuity": "With m = 2 and n = 2 the j = 1 term contributes -X, giving 1 + X + X².",
+      "quantifiers": "The full signed sum uses the same j range for every admissible m and n.",
+      "scope_and_credit": "This is the second identity posed by Cigler and proved by the same fixed TrureTuring result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9a4701fd8b1f9cebc27a21cffb8563f6f135895add60678adfe8c35072374377",
+  "repository": "lean4human/L4H-20261208-125843-06B8-CiglerEvenStripNarayanaExpansions",
+  "reviewer_operation": "site-review-2nwxlN2ZwI-mrMG-3UM-M9ha3XI7LIvFvLfmS_UMnzI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Each source clause is present in the frozen manuscript and Lean. The two weight sequences, both path models and the shared index and exponent bounds are explicit. Nat division gives floor(n/2) and the index range ensures 2*j ≤ n, so Nat subtraction has the paper’s meaning. The conjunction includes both formulas in their full range. The original conjecture status and Johann Cigler’s authorship are documented by the two arXiv versions. The separately credited TrureTuring proof was merged in #12587. The frozen Lean file has the exact digest returned by the management review endpoint.",
+  "source_digest": "e2ee2f41a262afe35ff9daf573a00c2b55706eb8805b6a36d1c9954d34f686a9",
+  "target_id": "proposition"
+}
